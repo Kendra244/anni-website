@@ -1,0 +1,256 @@
+<!-- =========================
+FILE 1 : index.html
+(Home Page)
+========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story 💗</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#ffb6d9);
+    animation:bgMove 10s infinite alternate;
+    color:white;
+    text-align:center;
+}
+
+@keyframes bgMove{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.container{
+    padding:30px 20px;
+}
+
+h1{
+    font-size:3rem;
+    margin-top:20px;
+    text-shadow:0 0 15px rgb(227, 214, 214);
+}
+
+.subtitle{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:40px;
+}
+
+.gallery img{
+    width:250px;
+    height:320px;
+    object-fit:cover;
+    border-radius:25px;
+    border:4px solid white;
+    box-shadow:0 0 20px rgba(255,255,255,0.7);
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.letter{
+    max-width:700px;
+    margin:50px auto;
+    background:rgba(255,255,255,0.2);
+    padding:30px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 20px rgba(255,255,255,0.4);
+    line-height:1.8;
+    font-size:1.1rem;
+}
+
+.question-box{
+    margin-top:40px;
+}
+
+input{
+    padding:18px 25px;
+    border:none;
+    border-radius:20px;
+    width:400px;          /* bigger width */
+    max-width:90%;        /* responsive on phone */
+    height:65px;          /* taller box */
+    font-size:1.2rem;     /* bigger text */
+    text-align:center;
+}
+input::placeholder{
+    font-size:1rem;
+}
+button{
+    padding:15px 25px;
+    border:none;
+    border-radius:15px;
+    background:#ff4f9a;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    margin-left:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff267d;
+    transform:scale(1.05);
+}
+
+.floating-heart{
+    position:fixed;
+    bottom:-20px;
+    color:white;
+    animation:floatUp linear infinite;
+    opacity:0.4;
+
+    z-index:-1; /* send hearts behind */
+    
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Our First Anniversary 💕</h1>
+
+<p class="subtitle">
+Every moment with you is my favorite memory
+</p>
+
+<!-- PHOTO GALLERY -->
+<div class="gallery">
+
+<!-- REPLACE THESE WITH YOUR PHOTOS -->
+<img src="images/1.jpg">
+<img src="images/3.jpg">
+<img src="images/5.jpg">
+<img src="images/2.jpg">
+
+</div>
+
+<!-- LOVE LETTER -->
+<div class="letter">
+
+Kokoe,
+
+Thank you for being the sweetest part of my life.  
+Every laugh, every moment, every memory with you
+became something I treasure deeply.
+
+No matter where life takes us,
+I’ll always choose you again and again.
+
+Happy Anniversary Kokoe💕
+
+</div>
+
+<!-- QUESTION FORM -->
+<div class="question-box">
+
+<h2>Answer correctly to unlock my surprise 🫶🏻</h2>
+
+<br>
+
+<input type="text" id="answer" placeholder="Our first date and my favorite flower?">
+
+<button onclick="checkAnswer()">
+Unlock 💌
+</button>
+
+</div>
+
+</div>
+
+<!-- BACKGROUND MUSIC -->
+
+
+<script>
+
+function checkAnswer(){
+
+    let answer = document
+        .getElementById("answer")
+        .value
+        .toLowerCase();
+
+    // check date
+    const hasDate =
+        answer.includes("3 6 2025") ||
+        answer.includes("3 june 2025");
+
+    // check flower
+    const hasFlower =
+        answer.includes("padauk") ||
+        answer.includes("ပိတောက်");
+
+    if(hasDate && hasFlower){
+        window.location.href = "heart.html";
+    }
+
+    else{
+        alert("Wrong answer baby 💔");
+    }
+}
+
+// FLOATING HEARTS
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("floating-heart");
+
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = Math.random() * 80 + 80 + "px";
+
+    heart.style.animationDuration = Math.random() * 3 + 5 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+    
+
+}
+
+setInterval(createHeart,1200);
+
+</script>
+
+</body>
+</html>
